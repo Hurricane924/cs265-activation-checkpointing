@@ -164,6 +164,8 @@ def _enable_compile():
     # The return value of torch._utils.is_compiling changes optimizer behavior.
     # We need that function to return True to include optimizer in the graph.
     # See: https://github.com/pytorch/pytorch/blob/a524123c91ab399c9dd6882c1189596dd77e7734/torch/optim/optimizer.py#L41
+    #When is_compiling() returns False (normal execution), the optimizer takes shortcuts — skipping some operations that don't affect the final result but would clutter the graph.
+    #When is_compiling() returns True, the optimizer includes all its operations so they get traced into the FX graph.
     def f_true():
         return True
 
